@@ -6,4 +6,10 @@
 <manifest>
   <include name="torizon/tdx/integration.xml"/>
   <include name="torizon-ab/overlay.xml"/>
+
+  <!-- meta-toradex-bsp: upstream still pins a10f9bf9 (2026-09-21), where
+       u-boot-toradex_mainline.bb builds U-Boot main at AUTOREV (it broke the
+       Verdin iMX8MP SPL). Tag wrynose-8.0 pins u-boot-toradex_2026.07.bb and
+       carries the TI 6.18.51 kernel. Drop once upstream pins wrynose-8.0 or later. -->
+  <extend-project name="meta-toradex-bsp.git" revision="81151838d92ca13d9257d09c6e0a7977c9fe5495"/>
 </manifest>
