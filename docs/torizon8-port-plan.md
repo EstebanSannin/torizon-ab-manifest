@@ -5,8 +5,10 @@ Status: **verdin-imx8mp × SWUpdate and × RAUC ported and hardware-validated**
 after the shared handler fixes. **genericx86-64 × both backends validated in
 QEMU** (local + Torizon Cloud, 2026-10-29). **verdin-am62p × both backends
 hardware-validated** (local + Torizon Cloud, 2026-10-29) after a kernel fix.
-**CI builds the full 6-combo matrix on 8** and publishes the validated combos:
-all three machines. Torizon 7 (scarthgap-7.x.y) stays the fallback baseline.
+**colibri-imx6 × both backends hardware-validated** (local, 2026-12-02), the first
+32-bit machine. **CI builds the full 8-combo matrix on 8** and publishes the
+validated combos: all four machines. Torizon 7 (scarthgap-7.x.y) stays the
+fallback baseline.
 
 Branches (2026-10-29): the port branch `port/torizon8` became **`wrynose-8.x.y`**
 (default) and the Torizon 7 `main` became **`scarthgap-7.x.y`**, in both repos,
@@ -119,10 +121,27 @@ kernel branch has the upstream fix and meta-toradex-bsp wrynose moved to 6.18.51
 on 2026-10-28, but the Torizon manifest still pins the older BSP; meta-torizon-ab
 carries the fix commit for `linux-toradex-ti` until then.
 
+## Hardware validation — colibri-imx6 (Colibri iMX6DL on the Eval Board V3)
+
+Flashed over USB with `uuu` (no Tezi), recovery and power by hand; see
+meta-torizon-ab `docs/colibri-imx6-hardware-test.md`. Needs meta-toradex-bsp
+`wrynose-8.0` (pinned in `torizon-ab/tdx/*.xml`).
+
+| Step | SWUpdate | RAUC |
+|------|----------|------|
+| Flash + first boot | slot A, data resized | slot A, `rauc.slot=A` |
+| Local A→B, B→A | auto reboot, `complete-install` ok | auto reboot, `complete-install` ok |
+| Local bad payload | 3 failed boots → bootlimit → slot A, `rolled back` | 3 failed boots → slot A, `rolled back` |
+
+**Bug found and fixed:** usermount automounted the inactive slot, so a plain
+`rauc install` failed "busy" (the handlers unmount first). usermount now skips
+devices marked `UDISKS_IGNORE`. Not yet run: a Torizon Cloud update.
+
 ## CI on Torizon OS 8
 
 `workflow_dispatch` on `wrynose-8.x.y` (then `port/torizon8`), integration channel,
-all 6 combos green. The weekly schedule runs on the default branch (`wrynose-8.x.y`).
+all 6 combos green; colibri-imx6 added on 2026-12-02 (8 combos). The weekly
+schedule runs on the default branch (`wrynose-8.x.y`).
 One tree per manifest branch + vendor under `AB_TREES` (must not sit inside an
 older single-tree repo client). Every combo builds; only the combos listed in the
 workflow's `VALIDATED` are published, as pre-releases ("preview").
@@ -162,7 +181,8 @@ uses it (here: `booti` failed, `kernel_comp_addr_r` missing).
 - `os-release` VERSION does not change between builds (the package is reused
   from sstate), so two different images report the same version; the slot UUID
   is the reliable discriminator meanwhile.
-- `kernel-devsrc` left out (fixed 1536 MiB slots).
+- `kernel-devsrc` left out (slot sizes per machine; 1536 MiB on the Verdins,
+  1280 MiB on colibri-imx6).
 
 ## Goal
 

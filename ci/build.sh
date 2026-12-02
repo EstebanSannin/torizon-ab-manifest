@@ -10,7 +10,7 @@
 # run anywhere with the crops image + network.
 #
 # Required env:
-#   MACHINE   e.g. genericx86-64 | verdin-am62p | verdin-imx8mp
+#   MACHINE   e.g. genericx86-64 | verdin-am62p | verdin-imx8mp | colibri-imx6
 #   DISTRO    torizon-ab (SWUpdate) | torizon-ab-rauc (RAUC)
 # Optional env (defaults suit a self-hosted build host):
 #   CHANNEL         release | integration | next       (default: release)

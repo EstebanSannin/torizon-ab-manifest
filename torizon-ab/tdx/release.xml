@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Toradex boards (tdx vendor), RELEASE channel (monthly/quarterly).
-  Covers the Toradex machines: verdin-imx8mp, verdin-am62p (colibri-imx6 in progress).
+  Covers the Toradex machines: verdin-imx8mp, verdin-am62p, colibri-imx6.
 
   Shape = upstream vendor+channel manifest  +  our vendor-agnostic overlay.
   Upstream (Torizon OS 8) ships one entry point per vendor and channel under
